@@ -11,7 +11,6 @@ const sections = [
 
 const projects = [
   {
-  {
     title: "Multi-threaded TCP Key-Value Server – Concurrent Client Handling",
     stack: "C++, TCP Sockets, Thread Pool, Mutex, Condition Variables",
     description: "Implemented a TCP server using a fixed-size worker pool and producer–consumer task queue to handle concurrent clients. Synchronised shared queue operations and used a shared mutex to support concurrent reads and safely serialise store updates. Tested multi-client behaviour and correctness under concurrent access.",
