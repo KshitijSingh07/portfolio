@@ -2,112 +2,47 @@ import { ArrowUpRight, Github, Server, GitBranch, Globe2 } from "lucide-react";
 
 const projects = [
   {
-    title: "Multi-threaded TCP Server",
-    category: "Systems Programming",
-    description:
-      "A concurrent TCP key-value server in C++17 that handles multiple client connections through a fixed-size worker pool.",
-    highlights: [
-      "Designed a producer-consumer task queue coordinated with mutexes and condition variables.",
-      "Used shared_mutex to allow concurrent reads while serializing updates to shared key-value data.",
-      "Implemented TCP socket handling and tested correctness with multiple simultaneous clients.",
-    ],
-    stack: ["C++17", "TCP Sockets", "Multithreading", "Thread Pool", "Mutex"],
+    title: "Multi-threaded TCP Key-Value Server",
+    eyebrow: "SYSTEMS PROGRAMMING",
+    description: "A C++17 TCP key-value server designed to serve multiple clients using a fixed-size worker pool and a producer–consumer queue.",
+    details: ["Worker pool and synchronised task queue using mutexes and condition variables", "Shared-mutex protected store: concurrent reads and synchronised updates", "Tested command handling and concurrent client behaviour"],
+    stack: ["C++17", "TCP", "Sockets", "Threads", "Mutex", "Condition Variables"],
     icon: Server,
-    links: [{ label: "Source code", href: "https://github.com/KshitijSingh07/multithreaded-tcp-server", icon: "github" }],
-    featured: true,
+    href: "https://github.com/KshitijSingh07/multithreaded-tcp-server",
+    action: "View repository",
   },
   {
-    title: "GitProject — GitHub-inspired Version Control Platform",
-    category: "Full-Stack Engineering",
-    description:
-      "A version-control platform combining a custom Git-style CLI, a REST API for users, repositories and issues, and a React frontend.",
-    highlights: [
-      "Built CLI commands for init, add, commit, push, pull and revert.",
-      "Developed a Node.js and Express REST API backed by MongoDB and Mongoose.",
-      "Integrated JWT authentication, bcrypt password hashing and AWS S3-based commit storage.",
-    ],
-    stack: ["Node.js", "Express.js", "MongoDB", "React.js", "JWT", "AWS S3"],
+    title: "GitProject",
+    eyebrow: "FULL-STACK · DEVELOPER TOOLING",
+    description: "A Git-inspired version control platform combining a custom command-line workflow, backend API and React frontend.",
+    details: ["CLI workflows for init, add, commit, push, pull and revert", "REST API for users, repositories and issues", "JWT authentication, password hashing and commit storage"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "AWS S3"],
     icon: GitBranch,
-    links: [
-      { label: "Backend", href: "https://github.com/KshitijSingh07/Git-backend", icon: "github" },
-      { label: "Frontend", href: "https://github.com/KshitijSingh07/Git-frontend", icon: "github" },
-    ],
-    featured: true,
+    href: "https://github.com/KshitijSingh07/Git-backend",
+    secondary: "https://github.com/KshitijSingh07/Git-frontend",
+    action: "Backend",
+    secondaryAction: "Frontend",
   },
   {
-    title: "Wanderlust — Property Listing Platform",
-    category: "Full-Stack Web Application",
-    description:
-      "A deployed property-listing application where users can discover stays, create listings and manage reviews through authenticated workflows.",
-    highlights: [
-      "Built CRUD flows for listings and reviews with owner-based authorization.",
-      "Implemented session-based authentication with Passport.js and Joi request validation.",
-      "Integrated Cloudinary image uploads and MongoDB/Mongoose data models.",
-    ],
-    stack: ["Node.js", "Express.js", "MongoDB", "Passport.js", "Joi", "Cloudinary", "EJS"],
+    title: "Wanderlust",
+    eyebrow: "FULL-STACK · WEB APPLICATION",
+    description: "A property-listing application where users can discover stays, create listings and manage reviews through authenticated workflows.",
+    details: ["CRUD operations for listings and reviews", "Session authentication and owner-based authorisation", "Validation and cloud image uploads"],
+    stack: ["Node.js", "Express", "MongoDB", "Passport.js", "Joi", "Cloudinary", "EJS"],
     icon: Globe2,
-    links: [
-      { label: "Source code", href: "https://github.com/KshitijSingh07/Wanderlust", icon: "github" },
-      { label: "Live demo", href: "https://wanderlust-99v7.onrender.com/listings", icon: "external" },
-    ],
-    featured: true,
+    href: "https://github.com/KshitijSingh07/Wanderlust",
+    secondary: "https://wanderlust-99v7.onrender.com/listings",
+    action: "Source code",
+    secondaryAction: "Live demo",
   },
 ];
 
 export default function ProjectsPage() {
-  return (
-    <main className="min-h-screen bg-background px-5 py-16 text-foreground sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400">Selected work</p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Projects that turn ideas into working software.</h1>
-          <p className="mt-5 text-base leading-8 text-muted-foreground">
-            A selection of my work across full-stack development and systems programming. Each project reflects a practical engineering problem I have worked through.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => {
-            const Icon = project.icon;
-            return (
-              <article key={project.title} className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-xl">
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-3 text-blue-600 dark:text-blue-400"><Icon size={22} /></div>
-                  <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{project.category}</span>
-                </div>
-                <h2 className="text-xl font-semibold tracking-tight">{project.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
-                <ul className="mt-5 flex-1 space-y-2 text-sm leading-6 text-muted-foreground">
-                  {project.highlights.map((item) => (
-                    <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" /><span>{item}</span></li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.stack.map((item) => <span key={item} className="rounded-lg bg-muted px-2.5 py-1 text-xs text-muted-foreground">{item}</span>)}
-                </div>
-                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5 text-sm font-medium">
-                  {project.links.map((link) => (
-                    <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 transition hover:text-blue-500">
-                      {link.icon === "github" ? <Github size={16} /> : <ArrowUpRight size={16} />}
-                      {link.label} <ArrowUpRight size={13} />
-                    </a>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-3xl border border-border bg-muted/40 p-7 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-xl font-semibold">More experiments and code</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Explore additional repositories and ongoing work on GitHub.</p>
-          </div>
-          <a href="https://github.com/KshitijSingh07" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-            Visit GitHub <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </div>
-    </main>
-  );
+  return <main className="min-h-screen bg-background px-5 py-20 text-foreground sm:px-8">
+    <div className="mx-auto max-w-6xl">
+      <header className="max-w-3xl"><p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-600 dark:text-blue-400">Selected work / 03</p><h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">Built to learn.<br/><span className="text-muted-foreground">Made to work.</span></h1><p className="mt-6 text-base leading-8 text-muted-foreground">A few projects that reflect how I learn engineering: build real features, explore the architecture and work through the details.</p></header>
+      <div className="mt-14 space-y-6">{projects.map((project,index)=>{const Icon=project.icon;return <article key={project.title} className="rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:border-blue-500/40 sm:p-9"><div className="flex flex-col gap-7 md:flex-row md:justify-between"><div className="flex-1"><div className="flex items-center gap-3"><span className="font-mono text-xs text-muted-foreground">0{index+1}</span><span className="font-mono text-[10px] tracking-[0.18em] text-blue-600 dark:text-blue-400">{project.eyebrow}</span></div><div className="mt-5 flex items-center gap-3"><div className="rounded-2xl bg-blue-500/10 p-3 text-blue-600 dark:text-blue-400"><Icon size={24}/></div><h2 className="text-2xl font-semibold tracking-tight">{project.title}</h2></div><p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{project.description}</p><ul className="mt-6 space-y-3 text-sm leading-6">{project.details.map(d=><li key={d} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"/><span>{d}</span></li>)}</ul></div><div className="md:w-56"><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tech stack</p><div className="mt-3 flex flex-wrap gap-2">{project.stack.map(s=><span key={s} className="rounded-lg border border-border bg-muted/50 px-3 py-1.5 text-xs">{s}</span>)}</div></div></div><div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6"><a href={project.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-semibold text-background">{project.action}<ArrowUpRight size={16}/></a>{project.secondary&&<a href={project.secondary} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold transition hover:border-blue-500">{project.secondaryAction}<ArrowUpRight size={16}/></a>}</div></article>})}</div>
+      <div className="mt-12 rounded-3xl border border-border bg-muted/30 p-8 sm:flex sm:items-center sm:justify-between"><div><h2 className="text-xl font-semibold">More code and experiments</h2><p className="mt-2 text-sm text-muted-foreground">Explore repositories and ongoing experiments on GitHub.</p></div><a href="https://github.com/KshitijSingh07" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-border bg-background px-5 py-3 text-sm font-semibold sm:mt-0">GitHub <Github size={17}/><ArrowUpRight size={16}/></a></div>
+    </div>
+  </main>;
 }
