@@ -5,7 +5,7 @@ import { Printer, ExternalLink } from "lucide-react";
 const sections = [
   {
     title: "Summary",
-    content: "Computer Science & Engineering undergraduate at IIIT Senapati, Manipur, with hands-on experience building full-stack applications and concurrent systems. Interested in backend engineering, software development and core computer science. Solved 200+ DSA problems on LeetCode.",
+    content: "Computer Science & Engineering undergraduate at IIIT Senapati, Manipur, with experience building full-stack applications and concurrent systems. Interested in backend development, software engineering and core computer science. Practising data structures and algorithms through problem solving and project work.",
   },
 ];
 
@@ -40,9 +40,9 @@ const skillGroups = [
   ["Programming", "C++, Python, Java, JavaScript"],
   ["Computer Science", "Data Structures and Algorithms, Object-Oriented Programming, DBMS, Computer Networks"],
   ["Information Retrieval & Text Processing", "TF-IDF, Cosine Similarity, PDF Text Extraction"],
-  ["Systems", "TCP/IP, Socket Programming, Multithreading, Thread Pool, Mutex, Condition Variables"],
+  ["Systems & Networking", "TCP/IP, Socket Programming, Multithreading, Thread Pool, Mutex, Condition Variables"],
   ["Development", "React.js, Node.js, Express.js, HTML, CSS, REST APIs, JWT, Passport.js, Joi"],
-  ["Databases & Tools", "MongoDB, Mongoose, AWS S3, Cloudinary, Docker, Git, GitHub, Postman"],
+  ["Databases & Tools", "MongoDB, Mongoose, MySQL, AWS S3, Cloudinary, Docker, Git, GitHub, Postman"],
 ];
 
 const certifications = [
